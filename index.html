@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe Lab · 个人作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#17161e;--paper:#fff;--sub:#64626e;--line:#e6e5ec;color:var(--ink);background:var(--paper);font:15px Arial,"Microsoft YaHei",sans-serif}
+body.dark{--paper:#14131a;--ink:#faf9ff;--sub:#bdbacb;--line:#393844;color-scheme:dark}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:0;padding:0}
+.wrap{width:86%;max-width:1260px;margin:auto}
+header,.brand,nav,.tools,.filters,.row,footer,.label{display:flex;align-items:center}
+header,.tools,.row,footer{justify-content:space-between}
+header{height:78px}.brand{font-size:24px;font-weight:750;letter-spacing:-1.2px;gap:10px}.brand svg{width:34px}
+nav{gap:36px;font-size:14px}nav a{font-weight:bold}nav a:after{content:'';display:inline-block;background:#9375ff;width:6px;height:6px;border-radius:100%;vertical-align:top;margin-left:4px}
+#mode,.close{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}
+.hero{background:radial-gradient(ellipse 38% 78% at 72% 68%,#afa1fd 0%,transparent 100%),radial-gradient(ellipse 50% 90% at 98% 5%,#d4e4ff,transparent),linear-gradient(115deg,#f6f6fe,#e9e4ff 62%,#f6edff);overflow:hidden;color:#16151d}
+.dark .hero{background:radial-gradient(ellipse at 73% 63%,#625396,#221f36 62%);color:white}
+.intro{position:relative;min-height:clamp(350px,30vw,450px);display:flex;justify-content:center;flex-direction:column;align-items:flex-start}
+.art{width:47%;position:absolute;right:-1%;top:50%;transform:translateY(-50%);filter:drop-shadow(5px 18px 16px #51418328)}
+.label{font:12px monospace;letter-spacing:1.9px;gap:11px}.label:before{content:'';width:9px;height:9px;border-radius:50%;background:#8963fc;box-shadow:0 0 0 4px #9872ff22}
+h1{font-size:clamp(64px,7.9vw,119px);letter-spacing:-.075em;margin:22px 0 14px;line-height:1.05;position:relative}
+h1 i{font-family:"Times New Roman",serif;font-weight:400;letter-spacing:-.065em}
+p{line-height:1.8;color:var(--sub);margin:0}.intro p{font-size:16px;color:inherit;opacity:.78}
+.tools{margin:46px 0 24px}h2{font-size:28px;margin:0;letter-spacing:-1px}sup{font:14px monospace;color:var(--sub);margin-left:10px;letter-spacing:0}
+.filters{gap:6px}.filters button{font-size:14px;padding:9px 19px;border-radius:26px;color:var(--sub)}
+.filters button:hover,#mode:hover,.close:hover{background:var(--line)}.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 2%;margin-bottom:76px}
+.card{text-align:left;display:block;min-width:0}.cover{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:18px;aspect-ratio:1.47;background:#ebe7ff}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.card:hover img{transform:scale(1.055)}.card:hover .arrow{background:var(--ink);color:var(--paper)}
+.frog{background:radial-gradient(ellipse 32% 6% at 50% 91%,#6343ac65,transparent),radial-gradient(circle,#efe6ff,#b8a2ff)}
+.frog img{height:85%;width:auto;bottom:9%;filter:drop-shadow(2px 6px 5px #4f31742b)}
+.frog:before,.frog:after{position:absolute;content:'✦';font-size:3.6vw;color:white;left:18%;top:18%;text-shadow:12vw 6vw white}
+.frog:after{font-size:1.7vw;top:46%;left:20%;text-shadow:13vw -4vw white}
+
+.row{margin:19px 0 7px;font-size:21px;font-weight:bold}.arrow{font:22px Arial;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;width:35px;height:35px}
+.card p,footer{font-size:14px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--sub)}
+dialog{width:min(90%,480px);border:none;color:var(--ink);background:var(--paper);padding:32px;border-radius:20px}dialog::backdrop{background:#12102099;backdrop-filter:blur(6px)}dialog p{margin-top:20px}.close{position:absolute;right:14px;top:14px;background:var(--paper);font:24px Arial}
+
+@media(max-width:760px){header{height:65px}.brand{font-size:20px}.brand svg{width:28px}nav{gap:16px;font-size:13px}.wrap{width:90%}.intro{padding:40px 0 18px}.art{position:static;transform:none;width:min(85%,360px);align-self:center;margin-top:20px}h1{font-size:15vw;margin:15px 0 10px}.intro p{font-size:14px}.tools{align-items:flex-start;flex-direction:column;gap:16px;margin:30px 0 18px}h2{font-size:24px}.filters button{padding:8px 15px}.grid{grid-template-columns:1fr}.row{margin:12px 0 4px}.frog:before{font-size:10vw;text-shadow:42vw 21vw white}.frog:after{display:none}}
+</style><link rel="stylesheet" href="motion.css"></head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="6"><path d="M20 1V39M1 20H39M6 6L34 34M6 34L34 6"/></g></svg>Vibe Lab</a>
+<nav><a href="#works">作品</a><button onclick="document.querySelector('#about').showModal()">关于我</button><button id="mode" aria-label="切换明暗模式"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button></nav></header>
+<main><section class="hero"><div class="wrap intro"><div class="label">PERSONAL PORTFOLIO</div>
+<h1>Vibe <i>Coding</i></h1><p>你好，这里是我的个人作品集。<br>我用代码搭建小世界，也做游戏和校园建模。</p>
+<div class="art"><img src="star.png" alt=""></div><canvas aria-hidden="true"></canvas></div></section>
+<section id="works" class="wrap"><div class="tools"><h2>我的作品<sup></sup></h2><div class="filters" aria-label="作品分类"></div></div><div class="grid"></div></section></main>
+<footer class="wrap"><span>© 2026 Vibe Lab</span><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="about"><button class="close" aria-label="关闭">×</button><h2>关于我</h2><p>我喜欢用 Vibe Coding 把生活里的小念头做成可以体验的作品。比如，让一只奶蛙陪我背单词，或者在溪边的小屋里讲一个回家的故事。</p><p>我也喜欢中式恐怖的氛围和千禧年的金属质感。这里收集了我在游戏和三维建模上的尝试。</p></dialog>
+
+<script src="motion.js"></script><script>
+const projects=[
+['溪畔小屋','3D 动画','一座溪边小屋，三代人的回家故事。','house.png','Willowbrook.html','house'],
+['奶蛙快跑','游戏','和奶蛙一起跑酷闯关，挑战四、六级词汇。','frog.png','frog.html','frog'],
+['格兰芬村','校园建模','走进人大的中关村校区，切换四季，探索魔法档案。','campus.jpg','https://ruc-magic-campus-738507.deed.page/zhong.html','campus']
+]
+const $=s=>document.querySelector(s)
+function show(type){
+$('.grid').replaceChildren()
+for(const b of document.querySelectorAll('.filters button'))b.setAttribute('aria-pressed',b.textContent===type)
+for(const [title,cat,desc,img,url,style] of projects){
+if(type!=='全部'&&cat!==type)continue
+const card=document.createElement('a');card.className='card';card.href=url;card.onclick=enterProject;card.style.setProperty('--order',$('.grid').childElementCount)
+card.innerHTML='<div class="cover '+style+'"><img alt="" src="'+img+'"></div><div class="row">'+title+'<span class="arrow">'+ '↗' +'</span></div><p>'+desc+'</p>'
+$('.grid').append(card)
+}
+$('sup').textContent=String($('.grid').childElementCount).padStart(2,'0')
+}
+for(const name of new Set(['全部',...projects.map(p=>p[1])])){const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(name);$('.filters').append(b)}
+show('全部')
+for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d||e.target.matches('.close'))d.close()}
+function switchTheme(){const dark=document.body.classList.toggle('dark');$('#mode').setAttribute('aria-pressed',dark);try{localStorage.theme=dark?'dark':'light'}catch{}}
+try{if(localStorage.theme==='dark')document.body.classList.add('dark')}catch{}
+$('#mode').onclick=e=>reveal(e,switchTheme)</script></body></html>
+
+
